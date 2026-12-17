@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Harsh Digital Mono — Watch Face Format v1
+  Interactive: pure black #000000, huge bold rounded (Nunito Black) white digital time HH:MM
+  centered, small date (THU 17 DEC) above, and a white/grey monochrome seconds arc
+  around the edge that sweeps with the seconds, with a gradient fading
+  tail (180deg behind the leading edge, baked into one bitmap).
+  No seconds text, no accent line, no icons, no complications.
+  Ambient/AOD: time + date only at FULL brightness; arc hidden
+  (Wear OS may still apply its own ambient handling).
+-->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="14:06:32" />
+  <Scene backgroundColor="#000000">
+
+    <!-- Seconds arc: dark track ring, hidden in ambient -->
+    <PartDraw x="0" y="0" width="450" height="450" name="seconds_track">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Arc centerX="225" centerY="225" width="408" height="408"
+          startAngle="0" endAngle="360" direction="CLOCKWISE">
+        <Stroke color="#2a2a2a" thickness="6" cap="ROUND" />
+      </Arc>
+    </PartDraw>
+
+    <!-- Fading-tail comet: baked into ONE antialiased bitmap
+         (comet.png, head at 12 o'clock, 180deg alpha-gradient tail)
+         and rotated as a single PartImage — redrawing 24 Arc segments
+         per frame stuttered on the Exynos W920. A 1s LINEAR Animation
+         interpolates between per-second angle targets for a smooth
+         continuous sweep (SECOND_MILLISECOND updates are throttled to
+         1Hz by Wear OS); target ([SECOND]+1)*6 keeps the head exactly
+         in phase with wall-clock seconds. fps 60 matches the display. -->
+    <PartImage x="0" y="0" width="450" height="450" name="seconds_comet" angle="0">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Transform target="angle" value="([SECOND] + 1) * 6">
+        <Animation duration="1" interpolation="LINEAR" fps="60" angleDirection="CLOCKWISE" />
+      </Transform>
+      <Image resource="comet" />
+    </PartImage>
+
+    <!-- Date: THU 17 DEC, small, centered above the time -->
+    <PartText x="75" y="118" width="300" height="34" name="date">
+      <Text align="CENTER">
+        <Font family="nunito_black" size="20" color="#d9d9d9">
+          <Upper>
+            <Template><![CDATA[%s %d %s]]><Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /><Parameter expression="[MONTH_S]" /></Template>
+          </Upper>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Time: huge bold rounded HH:MM, centered -->
+    <PartText x="25" y="160" width="400" height="150" name="time">
+      <Text align="CENTER">
+        <Font family="nunito_black" size="120" color="#ffffff">
+          <Template><![CDATA[%02d:%02d]]><Parameter expression="[HOUR_0_23]" /><Parameter expression="[MINUTE]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+  </Scene>
+</WatchFace>

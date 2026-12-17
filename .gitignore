@@ -1,0 +1,6 @@
+tools/
+build/
+*.keystore
+*.idsig
+*.bak
+__pycache__/

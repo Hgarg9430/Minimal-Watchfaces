@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Harsh Digital — Watch Face Format v1
+  Interactive: pure black #000000, bold stacked digital time (hour over
+  minute, large white numerals, left-aligned), date (THU 17) small at top,
+  steel-blue seconds arc around the edge that sweeps with the seconds
+  (dark track ring + progress arc driven by a SECOND expression).
+  No icons, no complications.
+  Ambient/AOD: time + date only at FULL brightness; seconds arc hidden
+  (Wear OS may still apply its own ambient brightness handling).
+-->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="14:06:36" />
+  <Scene backgroundColor="#000000">
+
+    <!-- Seconds arc: dark track ring, hidden in ambient -->
+    <PartDraw x="0" y="0" width="450" height="450" name="seconds_track">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Arc centerX="225" centerY="225" width="408" height="408"
+          startAngle="0" endAngle="360" direction="CLOCKWISE">
+        <Stroke color="#16283d" thickness="6" cap="ROUND" />
+      </Arc>
+    </PartDraw>
+
+    <!-- Seconds progress arc: endAngle sweeps 0-360 over each minute.
+         1s LINEAR Animation between per-second targets gives a smooth sweep;
+         ([SECOND]+1) keeps the arc head in phase with wall-clock seconds. -->
+    <PartDraw x="0" y="0" width="450" height="450" name="seconds_arc">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Arc centerX="225" centerY="225" width="408" height="408"
+          startAngle="0" endAngle="0" direction="CLOCKWISE">
+        <Transform target="endAngle" value="([SECOND] + 1) * 6">
+          <Animation duration="1" interpolation="LINEAR" fps="60" angleDirection="CLOCKWISE" />
+        </Transform>
+        <Stroke color="#6487ae" thickness="6" cap="ROUND" />
+      </Arc>
+    </PartDraw>
+
+    <!-- Date: THU 17, small, top-left above the hour -->
+    <PartText x="102" y="104" width="260" height="36" name="date">
+      <Text align="START">
+        <Font family="nunito_black" size="24" color="#ffffff">
+          <Upper>
+            <Template><![CDATA[%s %d]]><Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /></Template>
+          </Upper>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Hour, large, stacked over minute -->
+    <PartText x="98" y="138" width="260" height="132" name="hour">
+      <Text align="START">
+        <Font family="nunito_black" size="118" color="#ffffff">
+          <Template><![CDATA[%02d]]><Parameter expression="[HOUR_0_23]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Minute -->
+    <PartText x="98" y="266" width="260" height="132" name="minute">
+      <Text align="START">
+        <Font family="nunito_black" size="118" color="#ffffff">
+          <Template><![CDATA[%02d]]><Parameter expression="[MINUTE]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+  </Scene>
+</WatchFace>

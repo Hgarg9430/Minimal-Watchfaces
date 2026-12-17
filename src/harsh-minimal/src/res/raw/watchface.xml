@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Harsh Minimal — Watch Face Format v1
+  Interactive: pure black #000000, white numerals 1-12 (native PartText) + steel-blue minute ticks
+  (ticks baked into dial.png), white hour/minute hands, steel-blue second hand,
+  date (weekday over day-of-month) below center.
+  Ambient/AOD: dial (numerals+ticks) and second hand hidden; hour/minute
+  hands and date remain at FULL brightness (no dimming in this definition;
+  Wear OS may still apply its own ambient brightness handling).
+-->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG" />
+  <Metadata key="PREVIEW_TIME" value="13:24:36" />
+  <Scene backgroundColor="#000000">
+
+    <!-- Dial: ticks only (numerals are native PartText below). Hidden in ambient. -->
+    <PartImage x="0" y="0" width="450" height="450" name="dial">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Image resource="dial" />
+    </PartImage>
+
+    <!-- Numerals: native PartText (vector-crisp on device) at the
+         same radius 164 / positions as the old baked dial numerals.
+         Hidden in ambient. Ticks remain in dial.png. -->
+    <PartText x="267" y="51" width="80" height="64" name="numeral_1">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">1</Font>
+      </Text>
+    </PartText>
+    <PartText x="327" y="111" width="80" height="64" name="numeral_2">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">2</Font>
+      </Text>
+    </PartText>
+    <PartText x="349" y="193" width="80" height="64" name="numeral_3">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">3</Font>
+      </Text>
+    </PartText>
+    <PartText x="327" y="275" width="80" height="64" name="numeral_4">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">4</Font>
+      </Text>
+    </PartText>
+    <PartText x="267" y="335" width="80" height="64" name="numeral_5">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">5</Font>
+      </Text>
+    </PartText>
+    <PartText x="185" y="357" width="80" height="64" name="numeral_6">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">6</Font>
+      </Text>
+    </PartText>
+    <PartText x="103" y="335" width="80" height="64" name="numeral_7">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">7</Font>
+      </Text>
+    </PartText>
+    <PartText x="43" y="275" width="80" height="64" name="numeral_8">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">8</Font>
+      </Text>
+    </PartText>
+    <PartText x="21" y="193" width="80" height="64" name="numeral_9">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">9</Font>
+      </Text>
+    </PartText>
+    <PartText x="43" y="111" width="80" height="64" name="numeral_10">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">10</Font>
+      </Text>
+    </PartText>
+    <PartText x="103" y="51" width="80" height="64" name="numeral_11">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">11</Font>
+      </Text>
+    </PartText>
+    <PartText x="185" y="29" width="80" height="64" name="numeral_12">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="48" weight="BOLD" color="#ffffff">12</Font>
+      </Text>
+    </PartText>
+
+    <!-- Date: weekday over day, below center, clear of the 6.
+         Shown in both modes at full brightness. -->
+    <PartText x="0" y="276" width="450" height="28" name="weekday">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="19" color="#c9d6e4">
+          <Upper>
+            <Template><![CDATA[%s]]><Parameter expression="[DAY_OF_WEEK_S]" /></Template>
+          </Upper>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="0" y="304" width="450" height="38" name="day">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="27" color="#ffffff">
+          <Template><![CDATA[%d]]><Parameter expression="[DAY]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <AnalogClock x="0" y="0" width="450" height="450">
+      <HourHand resource="hour_hand" x="212" y="140" width="26" height="95"
+          pivotX="0.5" pivotY="0.89473684211" />
+      <MinuteHand resource="minute_hand" x="213" y="93" width="24" height="142"
+          pivotX="0.5" pivotY="0.92957746479" />
+    </AnalogClock>
+
+    <!-- Second hand: full-canvas image rotated by a 1s LINEAR Animation
+         at 60fps (same technique as the digital faces). AnalogClock
+         SecondHand Sweep ticked/lagged on Samsung; Animation flows.
+         Target ([SECOND]+1)*6 keeps it in phase with wall-clock seconds.
+         Hidden in ambient. -->
+    <PartImage x="0" y="0" width="450" height="450" name="second_hand" angle="0">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Transform target="angle" value="([SECOND] + 1) * 6">
+        <Animation duration="1" interpolation="LINEAR" fps="60" angleDirection="CLOCKWISE" />
+      </Transform>
+      <Image resource="second_hand_full" />
+    </PartImage>
+
+    <!-- Hollow ring center cap, as in the reference photos -->
+    <PartDraw x="214" y="214" width="22" height="22" name="cap">
+      <Ellipse x="0" y="0" width="22" height="22">
+        <Fill color="#000000" />
+        <Stroke color="#ffffff" thickness="3" />
+      </Ellipse>
+    </PartDraw>
+
+  </Scene>
+</WatchFace>
