@@ -20,8 +20,8 @@ for ang in (270, prog_end):  # round caps
     r = 3 * SS
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(0x64, 0x87, 0xae))
 
-date_font = ImageFont.truetype("/home/hatch/workspace/watchface-build-digital/src/res/font/nunito_black.ttf", 24 * SS)
-time_font = ImageFont.truetype("/home/hatch/workspace/watchface-build-digital/src/res/font/nunito_black.ttf", 118 * SS)
+date_font = ImageFont.truetype("src/res/font/nunito_black.ttf", 24 * SS)
+time_font = ImageFont.truetype("src/res/font/nunito_black.ttf", 118 * SS)
 
 # Date with letter spacing, as in the mockup
 x = 102 * SS

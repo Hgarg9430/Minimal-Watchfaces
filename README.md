@@ -1,6 +1,6 @@
 # Harsh Watchfaces — for all round Wear OS watches
 
-Five minimal watch faces for round-dial Wear OS watches, built with the
+Seven minimal watch faces for round-dial Wear OS watches, built with the
 **Watch Face Format (WFF)** — native, declarative, no code running on the watch,
 so they are as light on battery as a stock face.
 
@@ -27,6 +27,8 @@ so they are as light on battery as a stock face.
 | **Harsh Digital** | ![Harsh Digital](previews/harsh-digital.png) | Bold stacked digital time, seconds arc sweeping the edge | Steel blue |
 | **Harsh Digital C** | ![Harsh Digital C](previews/harsh-digital-c.png) | Centred digital time, fading comet-tail seconds arc | Steel blue |
 | **Harsh Digital Mono** | ![Harsh Digital Mono](previews/harsh-digital-mono.png) | Centred digital time, fading comet-tail arc, zero colour | White/grey |
+| **Harsh Pac** | ![Harsh Pac](previews/harsh-pac.png) | Centred digital time, Pac-Man eats a 60-dot ring over one minute; dots respawn each minute | Steel blue |
+| **Harsh Pac Mono** | ![Harsh Pac Mono](previews/harsh-pac-mono.png) | Same Pac-Man dot-ring loop, zero colour | White/grey |
 
 Digital faces use the embedded **Nunito Black** font — thick, rounded numerals
 with soft curves. Analog numerals are native vector text, crisp at any size.
@@ -62,6 +64,8 @@ Prebuilt APKs are in [`apks/`](apks/).
 .\adb uninstall com.harsh.digital.watchface
 .\adb uninstall com.harsh.digitalcenter.watchface
 .\adb uninstall com.harsh.digitalmono.watchface
+.\adb uninstall com.harsh.pac.watchface
+.\adb uninstall com.harsh.pacmono.watchface
 ```
 
 ## Build from source
@@ -98,3 +102,7 @@ build and is **not** part of this repository.
 
 MIT © Harsh Garg. Nunito font is licensed under the SIL Open Font License
 (see `NUNITO_LICENSE.txt` in the digital face folders).
+
+Pac-Man is a trademark of Bandai Namco. The Pac faces are a personal,
+non-commercial fan tribute and are not affiliated with or endorsed by
+Bandai Namco.

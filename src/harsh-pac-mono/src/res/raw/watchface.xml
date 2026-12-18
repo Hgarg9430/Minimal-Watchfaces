@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Harsh Pac Mono — Watch Face Format v1
+  Interactive: pure black #000000, huge bold rounded (Nunito Black)
+  white digital time HH:MM centered, small date (THU 17 DEC) above.
+  Pac-Man travels the ring once per minute eating 60 dots (one per
+  second): dots ahead visible, dots behind eaten; on completing the
+  circle all dots reappear — seamless loop.
+  Smoothness engineering: static baked dot ring + ONE black cover Arc
+  (endAngle animated) + rotating baked Pac bitmaps, all driven by
+  1s LINEAR 60fps Animation between per-second targets
+  (([SECOND]+1)*6, CLOCKWISE) — continuous sweep, no per-frame shape
+  redraws. Mouth chomp: full-canvas open/closed bitmaps, closed
+  alpha ramping over each second to fully closed exactly on
+  alternate eating boundaries (v1.1 animated WebP was invisible
+  on Samsung; this is the proven-visible geometry).
+  Ambient/AOD: time + date only at FULL brightness; pac/dots hidden.
+  Personal use only — Pac-Man is a Bandai Namco trademark.
+-->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="14:06:32" />
+  <Scene backgroundColor="#000000">
+
+    <!-- Static ring of 60 dots, hidden in ambient -->
+    <PartImage x="0" y="0" width="450" height="450" name="dots">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Image resource="dots" />
+    </PartImage>
+
+    <!-- Black cover arc: grows behind Pac, hiding eaten dots.
+         Resets at the minute rollover so all dots reappear. -->
+    <PartDraw x="0" y="0" width="450" height="450" name="eaten_cover">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Arc centerX="225" centerY="225" width="408" height="408"
+          startAngle="0" endAngle="0" direction="CLOCKWISE">
+        <Transform target="endAngle" value="([SECOND] + 1) * 6">
+          <Animation duration="1" interpolation="LINEAR" fps="60" angleDirection="CLOCKWISE" />
+        </Transform>
+        <Stroke color="#000000" thickness="18" cap="ROUND" />
+      </Arc>
+    </PartDraw>
+
+    <!-- Pac-Man: two full-canvas baked bitmaps (mouth open under,
+         mouth closed over) rotated about the dial centre — the
+         proven-visible v1.0 geometry. (v1.1's cropped animated
+         WebP with external pivot rendered invisible on Samsung.)
+         Chomping: pac_closed alpha ramps linearly over each whole
+         second, reaching fully closed exactly on alternate second
+         boundaries as a dot is eaten and fully open on the others
+         — constant chomp motion, closest sync alpha allows. -->
+    <PartImage x="0" y="0" width="450" height="450" name="pac_open">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Transform target="angle" value="([SECOND] + 1) * 6">
+        <Animation duration="1" interpolation="LINEAR" fps="60" angleDirection="CLOCKWISE" />
+      </Transform>
+      <Image resource="pac_open" />
+    </PartImage>
+    <PartImage x="0" y="0" width="450" height="450" name="pac_closed" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Transform target="angle" value="([SECOND] + 1) * 6">
+        <Animation duration="1" interpolation="LINEAR" fps="60" angleDirection="CLOCKWISE" />
+      </Transform>
+      <Transform target="alpha" value="(([SECOND] + 1) % 2) * 255">
+        <Animation duration="1" interpolation="LINEAR" fps="60" />
+      </Transform>
+      <Image resource="pac_closed" />
+    </PartImage>
+
+    <!-- Date: THU 17 DEC, small, centered above the time -->
+    <PartText x="75" y="118" width="300" height="34" name="date">
+      <Text align="CENTER">
+        <Font family="nunito_black" size="20" color="#d9d9d9">
+          <Upper>
+            <Template><![CDATA[%s %d %s]]><Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /><Parameter expression="[MONTH_S]" /></Template>
+          </Upper>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Time: huge bold rounded HH:MM, centered -->
+    <PartText x="25" y="160" width="400" height="150" name="time">
+      <Text align="CENTER">
+        <Font family="nunito_black" size="120" color="#ffffff">
+          <Template><![CDATA[%02d:%02d]]><Parameter expression="[HOUR_0_23]" /><Parameter expression="[MINUTE]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+  </Scene>
+</WatchFace>

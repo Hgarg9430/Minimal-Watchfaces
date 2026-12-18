@@ -75,8 +75,8 @@ comet = make_comet(S).rotate(-32 * 6, resample=Image.BICUBIC)
 img = Image.alpha_composite(img.convert("RGBA"), comet).convert("RGB")
 d = ImageDraw.Draw(img)
 
-date_font = ImageFont.truetype("/home/hatch/workspace/watchface-build-digital-center/src/res/font/nunito_black.ttf", 20 * SS)
-time_font = ImageFont.truetype("/home/hatch/workspace/watchface-build-digital-center/src/res/font/nunito_black.ttf", 120 * SS)
+date_font = ImageFont.truetype("src/res/font/nunito_black.ttf", 20 * SS)
+time_font = ImageFont.truetype("src/res/font/nunito_black.ttf", 120 * SS)
 
 # Date letter-spaced, centered
 text = "THU 17 DEC"

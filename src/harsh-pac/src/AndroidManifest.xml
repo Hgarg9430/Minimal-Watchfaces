@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.harsh.pac.watchface"
+    android:versionCode="3"
+    android:versionName="1.2">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35" />
+  <uses-feature android:name="android.hardware.type.watch" />
+  <application
+      android:label="@string/watch_face_name"
+      android:icon="@drawable/preview"
+      android:hasCode="false">
+    <meta-data
+        android:name="com.google.android.wearable.standalone"
+        android:value="true" />
+    <property
+        android:name="com.google.wear.watchface.format.version"
+        android:value="1" />
+    <property
+        android:name="com.google.wear.watchface.format.publisher"
+        android:value="HarshPac-1.2" />
+  </application>
+</manifest>
